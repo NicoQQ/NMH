@@ -367,3 +367,25 @@ picture > source { display: none; }
   .contacts li { padding: 14px 16px; }
   .contacts a { font-size: 1.0625rem; }
 }
+
+
+/* Tira de clientes (01/12/2026): logos en gris que toman su color al pasar el mouse; en pantallas táctiles van en color */
+.cl-grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.cl { flex: 0 1 calc((100% - 6 * 12px) / 7); min-width: 0; height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 10px; border-radius: 10px; background: #FFFFFF; border: 1px solid var(--rule); text-align: center; }
+.cl img { display: block; width: auto; height: auto; max-width: 88%; max-height: 46px; object-fit: contain; filter: grayscale(1); opacity: 0.72; transition: filter .25s ease, opacity .25s ease; }
+.cl-esc img { max-height: 48px; }
+.cl-esc span { font-size: 0.75rem; line-height: 1.2; font-weight: 600; color: #52667A; }
+.cl-txt span { font-family: var(--font-display, var(--display, "Barlow Semi Condensed", Arial, sans-serif)); font-weight: 600; font-size: 1.125rem; line-height: 1.15; letter-spacing: 0.01em; color: #52667A; overflow-wrap: break-word; }
+.cl:hover img { filter: none; opacity: 1; }
+@media (hover: none) { .cl img { filter: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cl img { transition: none; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cl { background: #EEF2F5; border-color: transparent; } }
+:root[data-theme="dark"] .cl { background: #EEF2F5; border-color: transparent; }
+@media (max-width: 1099px) { .cl { flex-basis: calc((100% - 4 * 12px) / 5); } }
+@media (max-width: 759px) { .cl-grid { gap: 10px; } .cl { flex-basis: calc((100% - 2 * 10px) / 3); height: 92px; padding: 10px 8px; } .cl img { max-height: 40px; } .cl-esc img { max-height: 40px; } .cl-txt span { font-size: 1rem; } .cl-esc span { font-size: 0.75rem; } }
+.x-sec.x-cl { padding-bottom: 40px; }
+@media (max-width: 359px) { .cl { flex-basis: calc((100% - 10px) / 2); } }
+
+.cl-sec { padding-block: 56px 24px; }
+.cl-sec .head { margin-bottom: 28px; }
+@media (max-width: 620px) { .cl-sec { padding-block: 40px 8px; } }
