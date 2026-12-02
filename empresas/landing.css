@@ -1,3 +1,12 @@
+/* Fuentes alojadas en el sitio (SIL OFL 1.1, subconjunto latino) */
+@font-face { font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 500; font-display: swap; src: url("../assets/fonts/barlow-semi-condensed-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 600; font-display: swap; src: url("../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/barlow-semi-condensed-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Public Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/public-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Public Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../assets/fonts/public-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Public Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("../assets/fonts/public-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Public Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/public-sans-latin-700-normal.woff2") format("woff2"); }
+
 /* Landing para empresas: héroe con retícula de plano y panel «¿Qué necesita resolver?» que lleva a seis soluciones
    en filas alternas con ilustración, ficha técnica y botón de cotización. Página independiente del sitio principal. */
 :root {
@@ -211,7 +220,7 @@ picture > source { display: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-left: auto; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translateY(-3px); transition: transform .2s ease; }
 .faq details[open] summary::after { transform: rotate(-135deg) translateY(-3px); }
-.faq details > p { padding: 0 18px 16px; color: var(--muted); }
+.faq details > p { max-width: 68ch; padding: 0 18px 16px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .faq summary::after { transition: none; } }
 
 /* Cierre */
@@ -231,7 +240,7 @@ picture > source { display: none; }
 .contacts { list-style: none; display: grid; gap: 10px; }
 .contacts li { padding: 16px 18px; border-radius: 12px; background: rgba(234, 241, 245, 0.07); border: 1px solid rgba(234, 241, 245, 0.14); }
 .contacts span { display: block; font-size: 0.875rem; color: var(--band-muted); }
-.contacts a { display: inline-flex; align-items: center; min-height: 32px; color: #FFFFFF; font-size: 1.125rem; font-weight: 600; overflow-wrap: anywhere; }
+.contacts a { display: inline-flex; align-items: center; min-height: 32px; color: #FFFFFF; font-size: 1.125rem; font-weight: 600; overflow-wrap: break-word; }
 
 /* Pie */
 .foot { background: var(--ink); color: var(--band-muted); border-top: 1px solid var(--band-rule); font-size: 0.9063rem; }
@@ -239,6 +248,7 @@ picture > source { display: none; }
 .foot img { display: block; height: 32px; width: auto; }
 .foot a { color: var(--band-fg); display: inline-flex; align-items: center; min-height: 32px; }
 .foot p { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+@media (pointer: coarse) { .contacts a, .foot a { min-height: 44px; } .foot p { row-gap: 0; } }
 
 .hero .wrap > *, .smart > *, .sol > *, .exp > *, .close .wrap > *, .box { min-width: 0; }
 .sol .ph > picture, .card .ph > picture, .exp .ph > picture, .hero > picture, .close > picture { height: 100%; }

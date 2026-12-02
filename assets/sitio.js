@@ -41,4 +41,22 @@
   filters.forEach(function (f) {
     f.addEventListener("click", function () { apply(f.getAttribute("data-line")); });
   });
+  // Barra de contacto en celular: se oculta mientras haya otro botón de contacto o el pie a la vista
+  var bar = document.querySelector(".mbar");
+  if (bar) {
+    if ("IntersectionObserver" in window) {
+      var seen = [];
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var i = seen.indexOf(en.target);
+          if (en.isIntersecting && i === -1) seen.push(en.target);
+          if (!en.isIntersecting && i !== -1) seen.splice(i, 1);
+        });
+        bar.classList.toggle("off", seen.length > 0);
+      });
+      document.querySelectorAll("main .actions, .x-cta, .contact-rows, .site-foot").forEach(function (el) { io.observe(el); });
+    } else {
+      bar.classList.remove("off");
+    }
+  }
 })();

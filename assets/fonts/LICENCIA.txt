@@ -1,0 +1,2 @@
+Barlow Semi Condensed (Jeremy Tribby) y Public Sans (USWDS) se distribuyen con la licencia SIL Open Font License 1.1.
+Copias en woff2 (subconjunto latino) tomadas del paquete @fontsource. Licencia: https://openfontlicense.org
